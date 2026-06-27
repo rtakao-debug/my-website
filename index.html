@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="金融知識と保険の重要性を楽しく学ぶ、年齢別疾病率・インフレ2%・ポートフォリオ対応の本格人生設計シミュレーター。">
+    <title>ライフ＆マネー・ナビゲーター | 本格人生設計シミュレーター</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Decorators -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-icon">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00f2fe"/>
+                            <stop offset="1" stop-color="#4facfe"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">Life & Money <span class="highlight">Navigator</span></span>
+            </div>
+            <div class="header-user" id="header-user-info" style="display: none;">
+                <span class="badge info" id="header-profession" style="margin-right: 8px;">会社員</span>
+                <img src="" alt="Avatar" class="user-avatar" id="header-avatar">
+                <span class="user-name" id="header-username">ユーザー名</span>
+            </div>
+        </header>
+
+        <!-- MAIN WINDOW -->
+        <main class="main-content">
+            <!-- 1. LOGIN SCREEN -->
+            <section id="login-screen" class="game-section active-section">
+                <div class="card glass login-card text-center">
+                    <div class="welcome-badge">本格金融人生シミュレーター</div>
+                    <h1 class="main-title">ライフ＆マネー・ナビゲーター</h1>
+                    <p class="subtitle">開始年齢・家族構成の設定、物価上昇リスク、ポートフォリオ運用、厚労省データ準拠のリスクイベントに対応した高度シミュレーション。</p>
+                    
+                    <div class="login-box">
+                        <label for="gmail-input" class="input-label">Gmail アドレスでスタート</label>
+                        <div class="input-group">
+                            <span class="input-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </span>
+                            <input type="email" id="gmail-input" placeholder="example@gmail.com" value="democlient@gmail.com" required>
+                        </div>
+                        <p id="login-error" class="error-msg" style="display: none;">有効なGmailアドレスを入力してください</p>
+                        
+                        <button id="btn-login" class="btn btn-primary btn-block">
+                            <span class="btn-text">Googleでサインイン</span>
+                            <span class="google-colors">
+                                <span class="g-red"></span><span class="g-blue"></span><span class="g-green"></span><span class="g-yellow"></span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="login-footer">
+                        <p>※デモプレイ用として事前にメールアドレスが入力されています。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. SETUP SCREEN (UPDATED with pre-simulation target goals and children count sliders) -->
+            <section id="setup-screen" class="game-section">
+                <div class="card glass setup-card">
+                    <h2 class="section-title text-center">ライフプラン初期設定</h2>
+                    <p class="subtitle text-center" style="margin-bottom: 20px;">シミュレーションを開始するあなたの基本プロフィールと将来の人生目標を設定します。</p>
+                    
+                    <div class="setup-grid">
+                        <!-- Left Panel: Profile settings -->
+                        <div class="setup-form-panel">
+                            <!-- Sex Selection -->
+                            <div class="form-row">
+                                <label class="input-label">性別</label>
+                                <div class="choice-group" id="gender-group">
+                                    <button class="choice-btn active" data-gender="male">男性</button>
+                                    <button class="choice-btn" data-gender="female">女性</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Start Age Slider -->
+                            <div class="form-row">
+                                <div class="label-with-value">
+                                    <label class="input-label">開始年齢</label>
+                                    <span class="slider-value" id="start-age-display">22歳</span>
+                                </div>
+                                <input type="range" id="start-age-slider" class="range-slider" min="22" max="60" value="22">
+                                <span class="range-hint">※シミュレーションは65歳まで進行します。</span>
+                            </div>
+
+                            <!-- Family selection -->
+                            <div class="form-row">
+                                <label class="input-label">家族状況（開始時点）</label>
+                                <div class="choice-grid" id="family-group">
+                                    <button class="choice-btn active" data-family="single">独身</button>
+                                    <button class="choice-btn" data-family="married">既婚 (配偶者あり)</button>
+                                    <button class="choice-btn" data-family="single-mother">シングルマザー</button>
+                                    <button class="choice-btn" data-family="single-father">シングルファザー</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Profession selection -->
+                        <div class="setup-profession-panel">
+                            <label class="input-label">就労形態（職業）</label>
+                            <div class="profession-cards-grid" id="profession-group">
+                                <!-- Card: Employee -->
+                                <div class="profession-card active" data-profession="employee">
+                                    <div class="prof-card-icon">💼</div>
+                                    <div class="prof-card-content">
+                                        <h4 class="prof-card-title">会社員</h4>
+                                        <p class="prof-card-desc">年収：中 / 安定：高</p>
+                                        <span class="prof-card-note">有給や傷病手当金があるため、万が一の病気による実質の自己負担額が低めになります。</span>
+                                    </div>
+                                </div>
+
+                                <!-- Card: Civil Servant -->
+                                <div class="profession-card" data-profession="civil">
+                                    <div class="prof-card-icon">🏛️</div>
+                                    <div class="prof-card-content">
+                                        <h4 class="prof-card-title">公務員</h4>
+                                        <p class="prof-card-desc">年収：中 / 安定：極高</p>
+                                        <span class="prof-card-note">倒産やリストラがなく、社会保障も最高水準。安定した生活設計に向いています。</span>
+                                    </div>
+                                </div>
+
+                                <!-- Card: Freelancer -->
+                                <div class="profession-card" data-profession="freelancer">
+                                    <div class="prof-card-icon">💻</div>
+                                    <div class="prof-card-content">
+                                        <h4 class="prof-card-title">フリーランス</h4>
+                                        <p class="prof-card-desc">年収：可変 / 安定：低</p>
+                                        <span class="prof-card-note">会社保障がなく、病気での入院は仕事休業による無収入リスク（医療費全額自己負担＋仕事損害）に直結します。</span>
+                                    </div>
+                                </div>
+
+                                <!-- Card: Business Owner -->
+                                <div class="profession-card" data-profession="owner">
+                                    <div class="prof-card-icon">👑</div>
+                                    <div class="prof-card-content">
+                                        <h4 class="prof-card-title">経営者</h4>
+                                        <p class="prof-card-desc">年収：高 / 安定：中</p>
+                                        <span class="prof-card-note">収入ポテンシャルが高い一方、自分が動けなくなった際の「社長（キーマン）不在リスク」が深刻です。</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW Panel: Pre-simulation Target Life Goals -->
+                    <div class="card glass inner-card" style="margin-top: 24px; text-align: left;">
+                        <h3 style="margin-bottom: 16px; font-size: 1.1rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 8px;">🎯 将来のライフプラン計画（シミュレーション用）</h3>
+                        
+                        <!-- Marriage and House Target Ages -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-row">
+                                <label class="input-label" for="target-marriage-age">結婚したい年齢</label>
+                                <select id="target-marriage-age" class="choice-btn" style="width: 100%; text-align: left; background: rgba(13,20,42,0.9); color: #fff; border: 1px solid var(--border-color); border-radius: 4px; padding: 10px;">
+                                    <option value="none">結婚の予定なし</option>
+                                    <!-- Options populated via JS -->
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label class="input-label" for="target-house-age">マイホームを購入したい年齢</label>
+                                <select id="target-house-age" class="choice-btn" style="width: 100%; text-align: left; background: rgba(13,20,42,0.9); color: #fff; border: 1px solid var(--border-color); border-radius: 4px; padding: 10px;">
+                                    <option value="none">住宅購入の予定なし</option>
+                                    <!-- Options populated via JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Children count and Birth target ages -->
+                        <div class="form-row">
+                            <label class="input-label" for="target-children-count">希望する子どもの人数</label>
+                            <select id="target-children-count" class="choice-btn" style="width: 100%; text-align: left; background: rgba(13,20,42,0.9); color: #fff; border: 1px solid var(--border-color); border-radius: 4px; padding: 10px;">
+                                <option value="0">0人</option>
+                                <option value="1">1人</option>
+                                <option value="2">2人</option>
+                                <option value="3">3人</option>
+                            </select>
+                        </div>
+                        <div id="child-ages-input-area" style="display: none; margin-bottom: 20px; padding: 16px; background: rgba(255,255,255,0.02); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                            <!-- Child birth age inputs will be dynamically generated here -->
+                        </div>
+
+                        <!-- Hobbies Checklist with Achievement ages -->
+                        <div class="form-row">
+                            <label class="input-label">生涯で成し遂げたい趣味・ライフ目標（複数選択可）</label>
+                            <div class="hobbies-checklist" style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+                                
+                                <div class="hobby-input-item" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.03);">
+                                    <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer;">
+                                        <input type="checkbox" id="hobby-cb-world" value="world" style="width: 18px; height: 18px; cursor: pointer;">
+                                        <span>🌍 世界一周旅行 (費用: 150万円 / 幸福: +80)</span>
+                                    </label>
+                                    <div id="hobby-age-world-container" style="display: none; align-items: center; gap: 15px; margin-left: 28px;">
+                                        <span style="font-size: 0.8rem; color: var(--text-secondary);">達成目標年齢:</span>
+                                        <input type="range" id="hobby-age-world" class="range-slider" min="23" max="60" value="30" style="flex-grow:1; margin:0;">
+                                        <span class="slider-value" id="hobby-age-world-val" style="font-size: 0.95rem; min-width: 45px; text-align: right;">30歳</span>
+                                    </div>
+                                </div>
+
+                                <div class="hobby-input-item" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.03);">
+                                    <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer;">
+                                        <input type="checkbox" id="hobby-cb-camper" value="camper" style="width: 18px; height: 18px; cursor: pointer;">
+                                        <span>🚐 キャンピングカー購入 (費用: 500万円 / 幸福: +100)</span>
+                                    </label>
+                                    <div id="hobby-age-camper-container" style="display: none; align-items: center; gap: 15px; margin-left: 28px;">
+                                        <span style="font-size: 0.8rem; color: var(--text-secondary);">達成目標年齢:</span>
+                                        <input type="range" id="hobby-age-camper" class="range-slider" min="23" max="60" value="35" style="flex-grow:1; margin:0;">
+                                        <span class="slider-value" id="hobby-age-camper-val" style="font-size: 0.95rem; min-width: 45px; text-align: right;">35歳</span>
+                                    </div>
+                                </div>
+
+                                <div class="hobby-input-item" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.03);">
+                                    <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer;">
+                                        <input type="checkbox" id="hobby-cb-marathon" value="marathon" style="width: 18px; height: 18px; cursor: pointer;">
+                                        <span>🏃 フルマラソン完走・大会挑戦 (費用: 10万円 / 幸福: +30)</span>
+                                    </label>
+                                    <div id="hobby-age-marathon-container" style="display: none; align-items: center; gap: 15px; margin-left: 28px;">
+                                        <span style="font-size: 0.8rem; color: var(--text-secondary);">達成目標年齢:</span>
+                                        <input type="range" id="hobby-age-marathon" class="range-slider" min="23" max="60" value="28" style="flex-grow:1; margin:0;">
+                                        <span class="slider-value" id="hobby-age-marathon-val" style="font-size: 0.95rem; min-width: 45px; text-align: right;">28歳</span>
+                                    </div>
+                                </div>
+
+                                <div class="hobby-input-item" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.03);">
+                                    <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer;">
+                                        <input type="checkbox" id="hobby-cb-cruise" value="cruise" style="width: 18px; height: 18px; cursor: pointer;">
+                                        <span>🚢 豪華客船クルーズの旅 (費用: 300万円 / 幸福: +90)</span>
+                                    </label>
+                                    <div id="hobby-age-cruise-container" style="display: none; align-items: center; gap: 15px; margin-left: 28px;">
+                                        <span style="font-size: 0.8rem; color: var(--text-secondary);">達成目標年齢:</span>
+                                        <input type="range" id="hobby-age-cruise" class="range-slider" min="23" max="60" value="45" style="flex-grow:1; margin:0;">
+                                        <span class="slider-value" id="hobby-age-cruise-val" style="font-size: 0.95rem; min-width: 45px; text-align: right;">45歳</span>
+                                    </div>
+                                </div>
+
+                                <div class="hobby-input-item" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.03);">
+                                    <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer;">
+                                        <input type="checkbox" id="hobby-cb-audio" value="audio" style="width: 18px; height: 18px; cursor: pointer;">
+                                        <span>🔊 自宅に防音オーディオルーム構築 (費用: 120万円 / 幸福: +50)</span>
+                                    </label>
+                                    <div id="hobby-age-audio-container" style="display: none; align-items: center; gap: 15px; margin-left: 28px;">
+                                        <span style="font-size: 0.8rem; color: var(--text-secondary);">達成目標年齢:</span>
+                                        <input type="range" id="hobby-age-audio" class="range-slider" min="23" max="60" value="40" style="flex-grow:1; margin:0;">
+                                        <span class="slider-value" id="hobby-age-audio-val" style="font-size: 0.95rem; min-width: 45px; text-align: right;">40歳</span>
+                                    </div>
+                                </div>
+
+                                <div class="hobby-input-item" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.03);">
+                                    <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer;">
+                                        <input type="checkbox" id="hobby-cb-study" value="study" style="width: 18px; height: 18px; cursor: pointer;">
+                                        <span>📖 海外語学留学に挑戦 (費用: 100万円 / 幸福: +60)</span>
+                                    </label>
+                                    <div id="hobby-age-study-container" style="display: none; align-items: center; gap: 15px; margin-left: 28px;">
+                                        <span style="font-size: 0.8rem; color: var(--text-secondary);">達成目標年齢:</span>
+                                        <input type="range" id="hobby-age-study" class="range-slider" min="23" max="60" value="26" style="flex-grow:1; margin:0;">
+                                        <span class="slider-value" id="hobby-age-study-val" style="font-size: 0.95rem; min-width: 45px; text-align: right;">26歳</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setup-actions text-center" style="margin-top: 30px;">
+                        <button id="btn-submit-setup" class="btn btn-primary btn-large">価値観診断へ進む</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. QUIZ SCREEN (VALUE ASSESSMENT) -->
+            <section id="quiz-screen" class="game-section">
+                <div class="card glass quiz-card">
+                    <div class="quiz-header">
+                        <span class="step-indicator">質問 <span id="current-question-num">1</span> / 5</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="quiz-progress" style="width: 20%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-body">
+                        <h2 class="question-title" id="question-text">あなたの理想の休日の過ごし方は？</h2>
+                        <div class="quiz-options" id="quiz-options-container">
+                            <!-- Options injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. PROFILE RESULT SCREEN -->
+            <section id="profile-result-screen" class="game-section">
+                <div class="card glass profile-result-card text-center">
+                    <h2 class="section-title">あなたのライフ診断結果</h2>
+                    
+                    <div class="profile-badge-container">
+                        <div class="profile-icon-wrapper" id="profile-icon-container">
+                            <!-- SVG Icon injected via JS -->
+                        </div>
+                        <h3 class="profile-name"><span id="profile-prof-label">フリーランス</span> &times; <span id="profile-type-name">経験重視</span></h3>
+                    </div>
+
+                    <p class="profile-desc" id="profile-type-desc">
+                        診断文がここに入ります。
+                    </p>
+
+                    <div class="value-multipliers card inner-card">
+                        <h4>各イベントの幸福度倍率＆初期ステータス</h4>
+                        <div class="multiplier-grid" id="multiplier-list">
+                            <!-- Multipliers injected via JS -->
+                        </div>
+                    </div>
+
+                    <button id="btn-start-game" class="btn btn-primary">
+                        <span>人生シミュレーションを開始する</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 5. MAIN GAME SCREEN -->
+            <section id="game-screen" class="game-section">
+                <!-- Top Status Dashboard -->
+                <div class="status-grid">
+                    <!-- Stat Card: Age -->
+                    <div class="card glass stat-card">
+                        <span class="stat-label">年齢（3年ブロック進行）</span>
+                        <div class="stat-value-container">
+                            <span class="stat-value highlight-blue" id="stat-age">22</span><span class="stat-unit">歳</span>
+                        </div>
+                        <div class="timeline-visual">
+                            <div class="timeline-line"></div>
+                            <div class="timeline-dot" id="timeline-dot-indicator" style="left: 0%;"></div>
+                        </div>
+                        <span class="stat-subtext" id="stat-stage-name">新社会人期</span>
+                    </div>
+
+                    <!-- Stat Card: Savings -->
+                    <div class="card glass stat-card">
+                        <span class="stat-label">総手元資金（現金）</span>
+                        <div class="stat-value-container">
+                            <span class="stat-value highlight-green" id="stat-cash">200</span><span class="stat-unit">万円</span>
+                        </div>
+                        <div class="stat-trend" id="stat-savings-diff">前年比 +30万円</div>
+                        <span class="stat-subtext" id="stat-salary-info">年収: 300万 / 生活費: 150万</span>
+                    </div>
+
+                    <!-- Stat Card: Investment -->
+                    <div class="card glass stat-card">
+                        <span class="stat-label">総運用投資資産</span>
+                        <div class="stat-value-container">
+                            <span class="stat-value highlight-yellow" id="stat-investment">0</span><span class="stat-unit">万円</span>
+                        </div>
+                        <span class="stat-subtext" id="stat-investment-return">運用中 (元本: 0万)</span>
+                    </div>
+
+                    <!-- Stat Card: Happiness -->
+                    <div class="card glass stat-card">
+                        <span class="stat-label">幸福度 / 累積インフレ</span>
+                        <div class="stat-value-container">
+                            <span class="stat-value highlight-pink" id="stat-happiness">50</span><span class="stat-unit">pt</span>
+                        </div>
+                        <span class="stat-subtext highlight-danger" id="stat-inflation-rate">インフレ率: 100% (物価高の影響)</span>
+                    </div>
+                </div>
+
+                <!-- Main Game Interface Split Layout -->
+                <div class="game-layout">
+                    <!-- Left: Control & Commands -->
+                    <div class="game-control">
+                        <!-- Action Cards Section -->
+                        <div class="card glass action-card-container">
+                            <div class="card-header-with-action">
+                                <h3 class="card-title">この3年間のアクション選択（残り <span id="action-points" style="font-weight: 800; color: var(--color-primary);">3</span> 個選択）</h3>
+                                <span class="badge info" id="mhlw-risk-indicator">現在の病気確率: 0.5% (厚労省データ)</span>
+                            </div>
+                            <div class="actions-grid" id="actions-container">
+                                <!-- Action Buttons injected here -->
+                            </div>
+                        </div>
+
+                        <!-- Log console -->
+                        <div class="card glass log-card">
+                            <h3 class="card-title">人生ログ・金融・健康履歴</h3>
+                            <div class="log-entries" id="game-log-container">
+                                <!-- Logs injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Portfolio / Insurance Manager -->
+                    <div class="game-sidebar">
+                        <!-- Portfolio Asset Allocator Card -->
+                        <div class="card glass portfolio-alloc-card">
+                            <div class="card-header-with-action" style="padding-bottom: 8px; margin-bottom: 10px;">
+                                <h3 class="card-title" style="font-size: 1rem;">資産ポートフォリオ配分</h3>
+                                <span class="badge success" id="portfolio-total-label">配分: 100%</span>
+                            </div>
+                            <p class="card-desc" style="margin-bottom: 12px;">貯蓄を回す投資先割合を設定します。現金は金利0%のためインフレで目減りします。</p>
+                            
+                            <div class="portfolio-sliders-list">
+                                <!-- Foreign Stocks -->
+                                <div class="portfolio-slider-row">
+                                    <div class="slider-row-header">
+                                        <span class="asset-name">外国株式 <span class="asset-return-tag high">(期待+7.0%)</span></span>
+                                        <span class="slider-percent" id="pct-foreign-stock-val">0%</span>
+                                    </div>
+                                    <input type="range" class="port-slider" id="slider-foreign-stock" min="0" max="100" value="0">
+                                </div>
+
+                                <!-- Domestic Stocks -->
+                                <div class="portfolio-slider-row">
+                                    <div class="slider-row-header">
+                                        <span class="asset-name">国内株式 <span class="asset-return-tag mid">(期待+4.0%)</span></span>
+                                        <span class="slider-percent" id="pct-domestic-stock-val">0%</span>
+                                    </div>
+                                    <input type="range" class="port-slider" id="slider-domestic-stock" min="0" max="100" value="0">
+                                </div>
+
+                                <!-- Foreign Bonds -->
+                                <div class="portfolio-slider-row">
+                                    <div class="slider-row-header">
+                                        <span class="asset-name">外国債券 <span class="asset-return-tag mid">(期待+3.0%)</span></span>
+                                        <span class="slider-percent" id="pct-foreign-bond-val">0%</span>
+                                    </div>
+                                    <input type="range" class="port-slider" id="slider-foreign-bond" min="0" max="100" value="0">
+                                </div>
+
+                                <!-- Domestic Bonds -->
+                                <div class="portfolio-slider-row">
+                                    <div class="slider-row-header">
+                                        <span class="asset-name">国内債券 <span class="asset-return-tag low">(期待+0.5%)</span></span>
+                                        <span class="slider-percent" id="pct-domestic-bond-val">0%</span>
+                                    </div>
+                                    <input type="range" class="port-slider" id="slider-domestic-bond" min="0" max="100" value="0">
+                                </div>
+
+                                <!-- Cash remainder indicator -->
+                                <div class="portfolio-slider-row cash-row">
+                                    <div class="slider-row-header">
+                                        <span class="asset-name">現金預金 <span class="asset-return-tag none">(期待 0.0%)</span></span>
+                                        <span class="slider-percent highlight-green" id="pct-cash-val">100%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p id="portfolio-error-msg" class="error-msg text-center" style="display: none; margin-top: 10px;">割り当て合計が100%を超えています！</p>
+                        </div>
+
+                        <!-- Insurance Manager Card -->
+                        <div class="card glass insurance-card">
+                            <h3 class="card-title" style="font-size: 1rem;">民間保険加入ショップ</h3>
+                            <p class="card-desc" style="margin-bottom: 12px;">加入すると毎年保険料がかかりますが、病気や事故発生時の巨額な支出からあなたを守ります。</p>
+                            
+                            <div class="insurance-list" id="insurance-list-container">
+                                <!-- Insurance Items injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Owned Assets/Items -->
+                        <div class="card glass assets-card">
+                            <h3 class="card-title" style="font-size: 1rem;">現在の家族・所有資産</h3>
+                            <div class="assets-grid" id="owned-assets-container">
+                                <!-- Milestones injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Turn trigger -->
+                <div class="next-turn-container">
+                    <button id="btn-next-turn" class="btn btn-secondary btn-large" disabled>
+                        <span>年齢を進める（次の3年へ）</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 6. RESULTS SCREEN -->
+            <section id="result-screen" class="game-section">
+                <div class="card glass result-card">
+                    <h2 class="section-title text-center">シミュレーション終了（65歳定年）</h2>
+                    <p class="subtitle text-center">シミュレーションの最終結果とライフプラン診断です。</p>
+
+                    <!-- Score Card Grid -->
+                    <div class="results-score-grid">
+                        <div class="final-score-box">
+                            <span class="score-label">総合スコア</span>
+                            <span class="score-value" id="result-final-score">0</span>
+                            <span class="score-rank" id="result-final-rank">Sランク</span>
+                        </div>
+                        
+                        <div class="stat-summary-rows">
+                            <div class="summary-row">
+                                <span class="row-label">最終総資産 (現金+運用)</span>
+                                <span class="row-value highlight-green" id="result-savings">0万円</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="row-label">累積幸福度</span>
+                                <span class="row-value highlight-pink" id="result-happiness">0pt</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="row-label">リスク回避評価</span>
+                                <span class="row-value highlight-blue" id="result-safety">星0個</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="row-label">インフレによる生活費上昇率</span>
+                                <span class="row-value highlight-danger" id="result-inflation">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Double Chart Layout (Radar + History Line Chart) -->
+                    <div class="result-layout">
+                        <!-- Left: Radar Chart (Averages) -->
+                        <div class="result-chart-block text-center glass inner-card" style="padding: 16px;">
+                            <h4 style="margin-bottom: 12px; font-size: 0.95rem;">バランス診断</h4>
+                            <div class="radar-chart-container" id="radar-chart-wrapper">
+                                <!-- SVG Radar chart injected here -->
+                            </div>
+                        </div>
+
+                        <!-- Right: Line Chart (Annual progression) -->
+                        <div class="result-chart-block text-center glass inner-card" style="padding: 16px;">
+                            <h4 style="margin-bottom: 8px; font-size: 0.95rem;">資産・インフレ推移グラフ</h4>
+                            <div class="line-chart-container" id="line-chart-wrapper" style="width:100%; height:260px;">
+                                <!-- SVG Line chart dynamically generated -->
+                            </div>
+                            <div class="chart-legend" style="margin-top: 8px;">
+                                <span class="legend-item"><span class="legend-color bg-green"></span>総資産額</span>
+                                <span class="legend-item"><span class="legend-color bg-pink"></span>幸福度</span>
+                                <span class="legend-item"><span class="legend-color bg-red"></span>累積物価指数</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Two columns: Diagnosis and Title -->
+                    <div class="diagnosis-layout" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; margin-top: 24px;">
+                        <!-- Life Review Timelines -->
+                        <div class="card glass timeline-diagnosis-card" style="margin-bottom:0; padding: 24px;">
+                            <h3 class="card-title" style="font-size: 1.1rem; margin-bottom: 16px;">📝 人生ふり返り診断（要改善ポイント）</h3>
+                            <div class="timeline-review-list" id="timeline-review-container">
+                                <!-- List of specific negative events that occurred -->
+                            </div>
+                        </div>
+
+                        <!-- Title and description card -->
+                        <div class="card glass info-card" style="margin-bottom:0; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div class="life-title-card">
+                                <h4 class="title-header" id="result-profession-label">会社員人生</h4>
+                                <h3 class="title-text" id="result-life-title">堅実なリスクヘッジマスター</h3>
+                                <p class="title-desc" id="result-life-desc" style="margin-top: 10px;">
+                                    説明テキストがここに入ります。
+                                </p>
+                            </div>
+
+                            <div class="result-actions" style="margin-top: 20px; border-top: 1px dashed var(--border-color); padding-top: 16px;">
+                                <div class="leaderboard-register">
+                                    <h4 class="text-center" style="font-size: 0.85rem; margin-bottom: 8px;">このスコアを殿堂入りに登録しますか？</h4>
+                                    <div class="register-input-group">
+                                        <input type="text" id="leaderboard-nickname" placeholder="ニックネームを入力" maxlength="10">
+                                        <button id="btn-register-score" class="btn btn-primary">登録する</button>
+                                    </div>
+                                </div>
+                                <div class="button-row" style="margin-top: 12px;">
+                                    <button id="btn-show-hall" class="btn btn-secondary btn-block">殿堂入りランキングを見る</button>
+                                    <button id="btn-restart" class="btn btn-outline btn-block">もう一度プレイする</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. HALL OF FAME (LEADERBOARD) SCREEN -->
+            <section id="hall-screen" class="game-section">
+                <div class="card glass hall-card">
+                    <h2 class="section-title text-center">🏆 ライフ＆マネー 殿堂入り</h2>
+                    <p class="subtitle text-center">これまでにプレイされた最高スコア of 記録です。</p>
+
+                    <div class="leaderboard-container">
+                        <table class="leaderboard-table">
+                            <thead>
+                                <tr>
+                                    <th>順位</th>
+                                    <th>ニックネーム</th>
+                                    <th>価値観 / 職業</th>
+                                    <th>最終資産</th>
+                                    <th>幸福度</th>
+                                    <th>総合スコア</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard-body">
+                                <!-- Leaderboard entries injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="hall-actions">
+                        <button id="btn-back-from-hall" class="btn btn-primary">戻る</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer text-center">
+            <p>&copy; 2026 Life & Money Navigator - 保険営業DX面談ツール</p>
+        </footer>
+    </div>
+
+    <!-- POPUP MODALS -->
+    <!-- Life Event Modal -->
+    <div class="modal-overlay" id="event-modal" style="display: none;">
+        <div class="modal-content glass" id="event-modal-content">
+            <div class="event-badge" id="event-type-badge">リスク発生</div>
+            <h3 class="event-title" id="event-modal-title">イベント名</h3>
+            
+            <div class="event-visual" id="event-modal-visual">
+                <!-- SVG graphic -->
+            </div>
+            
+            <p class="event-text" id="event-modal-text">イベント説明文</p>
+            
+            <div class="event-effects" id="event-modal-effects">
+                <!-- Cash and Happiness modifications -->
+            </div>
+
+            <!-- Insurance Triggered Warning / Success Info -->
+            <div class="insurance-alert" id="event-insurance-alert" style="display: none;">
+                <!-- Insurance notice -->
+            </div>
+
+            <!-- Public Social Security Explanation -->
+            <div class="social-security-box card inner-card" id="social-security-explanation" style="display: none; margin-bottom: 20px;">
+                <h4 style="color: var(--color-investment); font-size: 0.85rem; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                    💡 公的社会保障の知識
+                </h4>
+                <p id="social-security-text" style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;"></p>
+            </div>
+
+            <div class="modal-actions">
+                <button id="btn-close-event" class="btn btn-primary btn-block">確認しました</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script source -->
+    <script src="app.js"></script>
+</body>
+</html>
